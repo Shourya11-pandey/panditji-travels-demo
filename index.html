@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panditji Travels | Your Journey, Our Responsibility.</title>
+<meta name="description" content="Panditji Travels offers private cars with drivers for Ayodhya & Lucknow Airport transfers, Ayodhya sightseeing, and Ayodhya, Kashi and Prayagraj pilgrimage tours. Your Journey, Our Responsibility.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Mukta:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ---------- Design tokens (from the blueprint) ---------- */
+:root{
+  --saffron:#C76B24;        /* accents, large text */
+  --saffron-btn:#B05A1A;    /* buttons (4.6:1 with white text) */
+  --maroon:#702D25;
+  --cream:#FFF9F0;
+  --gold:#D6A64F;
+  --green:#26734D;
+  --charcoal:#292929;
+  --muted:#6b5f55;
+  --surface:#ffffff;
+  --line:#e8dccb;
+  --band:#702D25;
+  --band-text:#FFF9F0;
+  --error:#a3261b;
+  --display:'Fraunces',Georgia,'Times New Roman',serif;
+  --body:'Mukta',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --wrap:1120px;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --saffron:#E08A45;
+    --maroon:#F0C9A8;
+    --cream:#1c1613;
+    --charcoal:#f4ece1;
+    --muted:#bfae9c;
+    --surface:#271f1a;
+    --line:#3d322a;
+    --band:#3a1a15;
+    --band-text:#f4ece1;
+    --green:#5fc08b;
+    --error:#ff8a7d;
+    color-scheme:dark;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--cream);color:var(--charcoal);font-family:var(--body);font-size:18px;line-height:1.6}
+img,svg{max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:var(--display);color:var(--maroon);line-height:1.15;margin:0 0 .5em;font-weight:700}
+h1{font-size:clamp(2.2rem,5.4vw,3.8rem);letter-spacing:-.01em}
+h2{font-size:clamp(1.7rem,3.4vw,2.5rem)}
+h3{font-size:1.3rem}
+p{margin:0 0 1em}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 20px}
+.section{padding:72px 0}
+.lede{font-size:1.15rem;max-width:58ch;color:var(--muted)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--surface);padding:8px 14px;z-index:100}
+.skip:focus{left:8px}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:600 1rem var(--body);padding:13px 24px;border-radius:999px;border:2px solid transparent;text-decoration:none;cursor:pointer;min-height:48px;transition:background .15s,transform .15s}
+.btn-primary{background:var(--saffron-btn);color:#fff}
+.btn-primary:hover{background:#964c14}
+.btn-ghost{border-color:var(--maroon);color:var(--maroon);background:transparent}
+.btn-ghost:hover{background:var(--maroon);color:var(--cream)}
+.btn-wa{background:#1f7a4c;color:#fff}
+.btn-wa:hover{background:#17623c}
+.btn:active{transform:translateY(1px)}
+
+/* Header */
+header.site{position:sticky;top:0;z-index:50;background:var(--cream);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--display);font-weight:700;font-size:1.2rem;color:var(--maroon)}
+.brand svg{flex:none}
+nav.main ul{display:flex;gap:26px;list-style:none;margin:0;padding:0}
+nav.main a{text-decoration:none;font-weight:500;padding:6px 0;border-bottom:2px solid transparent}
+nav.main a:hover{border-color:var(--saffron)}
+.bar .btn{padding:9px 20px;min-height:42px}
+.menu-btn{display:none;background:none;border:2px solid var(--line);border-radius:10px;width:46px;height:46px;cursor:pointer;color:var(--maroon)}
+@media (max-width:860px){
+  .menu-btn{display:inline-flex;align-items:center;justify-content:center}
+  nav.main{display:none;position:absolute;top:68px;left:0;right:0;background:var(--cream);border-bottom:1px solid var(--line);padding:8px 20px 20px}
+  nav.main.open{display:block}
+  nav.main ul{flex-direction:column;gap:0}
+  nav.main a{display:block;padding:14px 0;border-bottom:1px solid var(--line)}
+  .bar .btn.hide-sm{display:none}
+}
+
+/* Hero */
+.hero{padding:56px 0 72px;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.hero p.lede{margin-bottom:28px}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px}
+.points{display:flex;flex-wrap:wrap;gap:8px 22px;margin:30px 0 0;padding:0;list-style:none;color:var(--muted);font-size:1rem}
+.points li::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gold);margin-right:8px}
+.route{background:var(--surface);border:1px solid var(--line);border-radius:28px 28px 120px 28px;padding:20px 20px 12px;position:relative}
+.route svg{display:block;width:100%;height:auto}
+.route .path{fill:none;stroke:var(--saffron);stroke-width:3;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.4s .3s ease forwards}
+.route .ghost{fill:none;stroke:var(--line);stroke-width:3;stroke-dasharray:2 7;stroke-linecap:round}
+@keyframes draw{to{stroke-dashoffset:0}}
+.route .node circle{fill:var(--cream);stroke:var(--maroon);stroke-width:3;transition:fill .15s}
+.route .node:hover circle,.route .node:focus-visible circle{fill:var(--gold)}
+.route .node text{font:600 15px var(--body);fill:var(--charcoal)}
+.route .node .sub{font:400 12px var(--body);fill:var(--muted)}
+.route .cap{font-size:.9rem;color:var(--muted);margin:6px 8px 8px}
+@media (max-width:860px){.hero-grid{grid-template-columns:1fr}.hero{padding-top:36px}}
+@media (prefers-reduced-motion:reduce){.route .path{animation:none;stroke-dashoffset:0}html{scroll-behavior:auto}}
+
+/* Services list */
+.services{display:grid;grid-template-columns:1fr 1fr;gap:0 56px;margin-top:28px}
+.svc{padding:22px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;align-items:flex-start}
+.svc h3{margin-bottom:.2em}
+.svc p{margin:0;color:var(--muted);font-size:1rem}
+.svc a{white-space:nowrap;font-weight:600;color:var(--saffron-btn);text-decoration:none;padding-top:4px}
+.svc a:hover{text-decoration:underline}
+@media (prefers-color-scheme:dark){.svc a{color:var(--saffron)}}
+@media (max-width:760px){.services{grid-template-columns:1fr}}
+
+/* Packages */
+.pkg{border-top:2px solid var(--maroon);padding:30px 0;display:grid;grid-template-columns:1fr 1.1fr;gap:12px 48px}
+.pkg:last-of-type{border-bottom:1px solid var(--line)}
+.pkg .meta{color:var(--saffron);font-weight:600;margin-bottom:.4em}
+.chain{display:flex;flex-wrap:wrap;gap:6px 0;list-style:none;padding:0;margin:14px 0 0}
+.chain li{display:flex;align-items:center;font-weight:500}
+.chain li+li::before{content:"";width:22px;height:2px;background:var(--gold);margin:0 8px}
+.pkg ul.hl{margin:0 0 14px;padding-left:1.1em}
+.pkg ul.hl li{margin-bottom:.2em}
+details{border-top:1px solid var(--line)}
+details summary{cursor:pointer;font-weight:600;padding:12px 0;color:var(--maroon);list-style:none;display:flex;justify-content:space-between}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";font-size:1.4rem;line-height:1}
+details[open] summary::after{content:"–"}
+details .inner{padding-bottom:14px;color:var(--muted);font-size:1rem}
+.incl-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.incl-grid h4{margin:0 0 6px;font-size:1rem;color:var(--charcoal)}
+.incl-grid ul{margin:0;padding-left:1.1em}
+.pkg .btn{margin-top:6px}
+.note{font-size:.95rem;color:var(--muted);margin-top:20px}
+@media (max-width:820px){.pkg{grid-template-columns:1fr}.incl-grid{grid-template-columns:1fr}}
+
+/* Airport band */
+.band{background:var(--band);color:var(--band-text)}
+.band h2,.band h3{color:var(--band-text)}
+.band .lede{color:inherit;opacity:.88}
+.airport{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:0 0 26px 58px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:40px;height:40px;border-radius:50%;background:var(--gold);color:#292929;font:700 1.1rem var(--display);display:flex;align-items:center;justify-content:center}
+.steps li::after{content:"";position:absolute;left:19px;top:44px;bottom:6px;width:2px;background:var(--gold);opacity:.5}
+.steps li:last-child::after{display:none}
+.steps strong{display:block;font-size:1.1rem}
+.steps span{opacity:.85;font-size:1rem}
+.band .btn-primary{background:var(--gold);color:#292929}
+.band .btn-primary:hover{background:#e6b95f}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 26px;padding:0;list-style:none}
+.facts li{border:1px solid rgba(255,249,240,.35);border-radius:999px;padding:6px 16px;font-size:1rem}
+@media (max-width:820px){.airport{grid-template-columns:1fr}}
+
+/* Vehicles */
+.fleet{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:30px}
+.veh .ph{aspect-ratio:4/3;border-radius:18px 18px 18px 60px;background:repeating-linear-gradient(135deg,var(--surface) 0 14px,var(--cream) 14px 28px);border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--muted);font-size:.9rem;gap:6px;margin-bottom:16px}
+.veh .ph svg{width:62%;color:var(--maroon)}
+.veh h3{margin-bottom:.1em}
+.veh .tag{color:var(--saffron);font-weight:600;margin-bottom:.6em}
+.veh dl{margin:0 0 14px;display:grid;grid-template-columns:auto 1fr;gap:4px 16px;font-size:1rem}
+.veh dt{color:var(--muted)}
+.veh dd{margin:0}
+@media (max-width:860px){.fleet{grid-template-columns:1fr}.veh{display:grid;grid-template-columns:200px 1fr;gap:20px}.veh .ph{margin:0}}
+@media (max-width:560px){.veh{grid-template-columns:1fr}.veh .ph{margin-bottom:12px}}
+
+/* FAQ */
+.faq{max-width:760px;margin-top:24px}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+
+/* Enquiry */
+.enq{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:start}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:32px}
+form .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{margin-bottom:16px;display:flex;flex-direction:column}
+.field label,.legend{font-weight:600;font-size:1rem;margin-bottom:5px}
+.opt{font-weight:400;color:var(--muted)}
+input,select,textarea{font:inherit;font-size:1rem;padding:11px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--cream);color:var(--charcoal);width:100%;min-height:48px}
+textarea{min-height:96px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--gold);outline-offset:1px;border-color:var(--saffron)}
+.field.invalid input,.field.invalid select{border-color:var(--error)}
+.err{color:var(--error);font-size:.92rem;min-height:0;margin-top:4px}
+.err:empty{display:none}
+.check{display:flex;gap:10px;align-items:flex-start;margin-bottom:16px}
+.check input{width:22px;height:22px;min-height:0;margin-top:3px;accent-color:var(--saffron-btn)}
+.stops{margin:0 0 16px}
+.stop-row{display:flex;gap:8px;margin-bottom:8px}
+.stop-row button{flex:none;width:48px;border:1.5px solid var(--line);background:none;border-radius:12px;cursor:pointer;color:var(--muted);font-size:1.2rem}
+.link-btn{background:none;border:0;color:var(--saffron-btn);font:600 1rem var(--body);cursor:pointer;padding:6px 0;text-decoration:underline}
+@media (prefers-color-scheme:dark){.link-btn{color:var(--saffron)}}
+.hp{position:absolute;left:-9999px;height:0;overflow:hidden}
+.hidden{display:none!important}
+.fine{font-size:.92rem;color:var(--muted)}
+.result{border-left:5px solid var(--green);padding:6px 0 6px 20px}
+.result h3{color:var(--green)}
+.ref{font:700 1.5rem var(--display);letter-spacing:.04em;color:var(--maroon)}
+.summary{background:var(--cream);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:16px 0;font-size:1rem;white-space:pre-line}
+.status{margin-top:12px;font-weight:600}
+@media (max-width:860px){.enq{grid-template-columns:1fr}.panel{padding:22px}form .row{grid-template-columns:1fr}}
+
+/* Contact + footer */
+.contact{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:24px}
+.contact div{border-top:2px solid var(--gold);padding-top:14px}
+.contact h3{font-size:1.1rem;margin-bottom:.2em}
+.contact a{font-weight:600}
+@media (max-width:760px){.contact{grid-template-columns:1fr}}
+footer{background:var(--band);color:var(--band-text);padding:40px 0;font-size:1rem}
+footer .cols{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
+footer ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px 22px;margin:0;padding:0}
+footer a{text-decoration:none;opacity:.9}
+footer a:hover{text-decoration:underline}
+footer p{opacity:.75;font-size:.92rem;margin:20px 0 0;max-width:80ch}
+.fab{position:fixed;right:16px;bottom:16px;z-index:60;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+@media (min-width:861px){.fab{display:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#enquiry">Skip to enquiry form</a>
+
+<!-- ============ HEADER ============ -->
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="#top" aria-label="Panditji Travels, home">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="17" fill="#702D25"/><path d="M17 6c1.2 2 1.8 3.2 1.8 4.4h2.4L19.600 13h2.600l-1.600 3H24l-2 3.600H12L10 16h3.400L11.800 13h2.600l-1.600-2.600h2.400C15.200 9.200 15.800 8 17 6z" fill="#D6A64F"/><rect x="9" y="21" width="16" height="3" rx="1" fill="#D6A64F"/><rect x="7" y="25" width="20" height="2.400" rx="1" fill="#D6A64F"/></svg>
+      <span>Panditji Travels</span>
+    </a>
+    <nav class="main" id="nav" aria-label="Main">
+      <ul>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#packages">Tour packages</a></li>
+        <li><a href="#airport">Airport transfer</a></li>
+        <li><a href="#vehicles">Vehicles</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div style="display:flex;gap:10px;align-items:center">
+      <a class="btn btn-primary hide-sm" href="#enquiry">Send an enquiry</a>
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav" aria-label="Open menu">
+        <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 6h16M3 11h16M3 16h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>One driver for the whole pilgrimage: Ayodhya, Kashi and Prayagraj.</h1>
+<p class="lede">Private car with driver for pickups and drops from Ayodhya and Lucknow airports, local sightseeing, and multi-city tours. Tell us your dates and we will reply with availability and a quotation.</p>      <div class="cta-row">
+        <a class="btn btn-primary" href="#enquiry">Send an enquiry</a>
+        <a class="btn btn-wa" data-wa href="#" target="_blank" rel="noopener">Chat on WhatsApp</a>
+      </div>
+      <ul class="points">
+        <li>Quotation before you pay</li>
+        <li>Fixed inclusions, listed clearly</li>
+        <li>Family-size AC cars</li>
+      </ul>
+    </div>
+
+    <div class="route" aria-label="Route map: Lucknow Airport, Ayodhya, Varanasi, Prayagraj">
+      <svg viewBox="0 0 360 400" role="img" aria-label="Illustrated route from Lucknow Airport to Ayodhya, then Varanasi, then Prayagraj">
+        <path class="ghost" d="M60 60 C140 60 180 110 250 110 S310 220 290 300 S170 380 100 340"/>
+        <path class="path" pathLength="1" d="M60 60 C140 60 180 110 250 110 S310 220 290 300 S170 380 100 340"/>
+        <a class="node" href="#airport" tabindex="0"><circle cx="60" cy="60" r="11"/><text x="80" y="55">Lucknow Airport</text><text class="sub" x="80" y="72">Pickup and drop</text></a>
+        <a class="node" href="#packages" tabindex="0"><circle cx="250" cy="110" r="11"/><text x="196" y="86">Ayodhya</text><text class="sub" x="196" y="140">Darshan and ghats</text></a>
+        <a class="node" href="#packages" tabindex="0"><circle cx="290" cy="300" r="11"/><text x="208" y="304" >Varanasi</text><text class="sub" x="208" y="321">Kashi, Ganga Aarti</text></a>
+        <a class="node" href="#packages" tabindex="0"><circle cx="100" cy="340" r="11"/><text x="124" y="366">Prayagraj</text><text class="sub" x="124" y="383">Triveni Sangam</text></a>
+      </svg>
+      <p class="cap">Illustration, not to scale. Choose any part of the route, or all of it.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section class="section" id="services" style="padding-top:24px">
+  <div class="wrap">
+    <h2>What we arrange</h2>
+    <p class="lede">Every trip starts with an enquiry. We check availability, confirm your itinerary, and send a quotation before anything is booked.</p>
+    <div class="services">
+<div class="svc">
+  <div>
+    <h3>Ayodhya & Lucknow Airport Transfers</h3>
+    <p>Private airport pickup and drop services from both Ayodhya and Lucknow airports to your destination, with flight details noted.</p>
+  </div>
+  <a href="#airport">Details</a>
+</div>      <div class="svc"><div><h3>Ayodhya sightseeing</h3><p>Half-day or full-day visits to the main temples and ghats.</p></div><a href="#packages">See packages</a></div>
+      <div class="svc"><div><h3>Ayodhya and Varanasi</h3><p>Ram Lalla darshan and Kashi in one connected trip.</p></div><a href="#packages">See packages</a></div>
+      <div class="svc"><div><h3>Ayodhya, Kashi and Prayagraj</h3><p>The full circuit with Triveni Sangam, planned stop by stop.</p></div><a href="#packages">See packages</a></div>
+      <div class="svc"><div><h3>Car rental with driver</h3><p>Point-to-point travel, one way or round trip.</p></div><a href="#enquiry" data-service="car-rental">Enquire</a></div>
+      <div class="svc"><div><h3>Local guide</h3><p>Optional add-on for any tour. Languages confirmed when you enquire.</p></div><a href="#enquiry" data-guide="1">Add a guide</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PACKAGES ============ -->
+<section class="section" id="packages" style="padding-top:24px">
+  <div class="wrap">
+    <h2>Tour packages</h2>
+    <p class="lede">Durations are a starting point. We adjust the plan to your group, your dates and how much time you want at each place.</p>
+    <div id="pkgList" style="margin-top:28px"></div>
+    <p class="note">Temple entry timings, darshan arrangements and local rules are set by the temple authorities and can change. We share the latest guidance when your trip is confirmed.</p>
+  </div>
+</section>
+
+<!-- ============ AIRPORT ============ -->
+<section class="section band" id="airport">
+  <div class="wrap airport">
+    <div>
+     <h2>Airport Pickup & Drop — Ayodhya and Lucknow</h2>
+<p class="lede">We provide private car and driver services for airport pickups and drops from both Ayodhya Airport and Lucknow Airport. Share your flight details and destination, and we will plan your journey.</p>
+      <ul class="facts">
+        <li>Pickup or drop</li>
+        <li>Flight number noted</li>
+        <li>Luggage planned for</li>
+      </ul>
+      <a class="btn btn-primary" href="#enquiry" data-service="airport">Enquire for an airport transfer</a>
+    </div>
+    <ol class="steps">
+      <li><strong>Send your trip details</strong><span>Date, time, number of passengers, luggage and flight number if you have it.</span></li>
+      <li><strong>We confirm and quote</strong><span>We check vehicle and driver availability, then send a quotation.</span></li>
+      <li><strong>You accept, we assign</strong><span>Once the booking is confirmed, a driver and vehicle are assigned.</span></li>
+      <li><strong>Driver details before pickup</strong><span>You receive the driver and vehicle details ahead of the trip.</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ VEHICLES ============ -->
+<section class="section" id="vehicles">
+  <div class="wrap">
+    <h2>Our vehicles</h2>
+    <p class="lede">All vehicles are air-conditioned and come with a driver. Tell us your group size and luggage and we will suggest the right one.</p>
+    <div class="fleet" id="fleet"></div>
+    <p class="note">Seating figures follow our planning notes and will be updated with verified capacity, luggage space and photos of each vehicle. Additional vehicles are arranged when demand is high.</p>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="section" id="faq" style="padding-top:24px">
+  <div class="wrap">
+    <h2>Questions before you book</h2>
+    <div class="faq">
+      <details><summary>Is my booking confirmed when I send the form?</summary><div class="inner">No. The form is an enquiry. We check availability, confirm your itinerary, and send a quotation. The booking is confirmed once you accept it and the advance is recorded.</div></details>
+      <details><summary>How is the price decided?</summary><div class="inner">By route, vehicle and number of days. Extra kilometres, waiting time, night halt, driver allowance, guide fee, tolls and parking are shown as separate lines so you can see what is included.</div></details>
+      <details><summary>Can I change the order of cities or add a stop?</summary><div class="inner">Yes. The enquiry form lets you list stops in the order you want. We confirm what is practical in the time you have.</div></details>
+      <details><summary>Can I cancel or get a refund?</summary><div class="inner">Cancellation and refund terms are published on the policy pages and repeated in your quotation. Please read them before paying an advance.</div></details>
+      <details><summary>Do you provide a guide?</summary><div class="inner">A local guide can be added to any tour. Tick the guide option in the form and tell us the language you need.</div></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ENQUIRY ============ -->
+<section class="section band" id="enquiry">
+  <div class="wrap enq">
+    <div>
+      <h2>Send an enquiry</h2>
+      <p class="lede">It takes about two minutes. We will contact you to confirm details and share a quotation.</p>
+      <p class="lede" style="font-size:1rem">Prefer to talk? Call or message us from the contact section below.</p>
+    </div>
+
+    <div class="panel" style="color:var(--charcoal)">
+      <form id="enqForm" novalidate>
+        <div class="hp" aria-hidden="true"><label>Leave empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+
+        <div class="field" data-f="service">
+          <label for="service">What do you need?</label>
+          <select id="service" name="service" required>
+            <option value="">Choose a service</option>
+            <option value="airport">Ayodhya / Lucknow Airport transfer</option>
+            <option value="ayodhya">Ayodhya sightseeing (half or full day)</option>
+            <option value="ayodhya-kashi">Ayodhya + Kashi tour</option>
+            <option value="ayodhya-kashi-prayagraj">Ayodhya + Kashi + Prayagraj tour</option>
+            <option value="car-rental">Car rental with driver</option>
+          </select>
+          <div class="err" id="e-service"></div>
+        </div>
+
+        <div class="row">
+          <div class="field" data-f="name">
+            <label for="name">Your name</label>
+            <input id="name" name="name" type="text" autocomplete="name" required>
+            <div class="err" id="e-name"></div>
+          </div>
+          <div class="field" data-f="mobile">
+            <label for="mobile">Mobile number</label>
+            <input id="mobile" name="mobile" type="tel" inputmode="numeric" autocomplete="tel" placeholder="10-digit number" required>
+            <div class="err" id="e-mobile"></div>
+          </div>
+        </div>
+
+        <div class="field" data-f="email">
+          <label for="email">Email <span class="opt">(optional)</span></label>
+          <input id="email" name="email" type="email" autocomplete="email">
+          <div class="err" id="e-email"></div>
+        </div>
+
+        <div class="row">
+          <div class="field" data-f="pickup">
+            <label for="pickup">Pickup point</label>
+            <input id="pickup" name="pickup" type="text" required>
+            <div class="err" id="e-pickup"></div>
+          </div>
+          <div class="field" data-f="destination">
+            <label for="destination">Destination</label>
+            <input id="destination" name="destination" type="text" required>
+            <div class="err" id="e-destination"></div>
+          </div>
+        </div>
+
+        <div class="stops">
+          <div class="legend">Stops on the way <span class="opt">(optional, in order)</span></div>
+          <div id="stopList"></div>
+          <button type="button" class="link-btn" id="addStop">Add a stop</button>
+        </div>
+
+        <div class="row">
+          <div class="field" data-f="date">
+            <label for="date">Travel date</label>
+            <input id="date" name="date" type="date" required>
+            <div class="err" id="e-date"></div>
+          </div>
+          <div class="field" data-f="time">
+            <label for="time">Pickup time</label>
+            <input id="time" name="time" type="time" required>
+            <div class="err" id="e-time"></div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="field" data-f="returnDate">
+            <label for="returnDate">Return or end date <span class="opt">(if any)</span></label>
+            <input id="returnDate" name="returnDate" type="date">
+            <div class="err" id="e-returnDate"></div>
+          </div>
+          <div class="field" data-f="passengers">
+            <label for="passengers">Passengers</label>
+            <input id="passengers" name="passengers" type="number" min="1" max="12" value="2" inputmode="numeric" required>
+            <div class="err" id="e-passengers"></div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="vehicle">Preferred vehicle</label>
+            <select id="vehicle" name="vehicle">
+              <option value="">No preference, suggest one</option>
+              <option>Maruti Ertiga / Kia Carens</option>
+              <option>Kia Seltos</option>
+              <option>Swift</option>
+            </select>
+          </div>
+          <div class="field" id="flightField">
+            <label for="flight">Flight number <span class="opt">(optional)</span></label>
+            <input id="flight" name="flight" type="text" placeholder="e.g. 6E 123" autocapitalize="characters">
+          </div>
+        </div>
+
+        <label class="check"><input type="checkbox" id="guide" name="guide"><span>Add a local guide <span class="opt">(languages confirmed on reply)</span></span></label>
+
+        <div class="field">
+          <label for="notes">Luggage, special instructions <span class="opt">(optional)</span></label>
+          <textarea id="notes" name="notes" maxlength="600"></textarea>
+        </div>
+
+        <button class="btn btn-primary" type="submit" style="width:100%">Send enquiry</button>
+        <p class="fine" style="margin:12px 0 0">We use your details only to reply about this enquiry. Sending the form does not confirm a booking.</p>
+      </form>
+
+      <div id="result" class="result hidden" tabindex="-1" aria-live="polite">
+        <h3>Enquiry ready</h3>
+        <p>Your reference number</p>
+        <div class="ref" id="refNo"></div>
+        <div class="summary" id="summary"></div>
+        <p id="resultMsg"></p>
+        <div class="cta-row">
+          <a class="btn btn-wa" id="waSend" href="#" target="_blank" rel="noopener">Send on WhatsApp</a>
+          <button class="btn btn-ghost" type="button" id="again">Make another enquiry</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="section" id="contact">
+  <div class="wrap">
+    <h2>Contact</h2>
+    <div class="contact">
+      <div><h3>Call</h3><p><a data-tel href="#"></a><br><span class="fine">Daily, add your hours here</span></p></div>
+      <div><h3>WhatsApp</h3><p><a data-wa href="#" target="_blank" rel="noopener">Message us</a><br><span class="fine">Share dates and group size</span></p></div>
+      <div><h3>Email and location</h3><p><a data-mail href="#"></a><br><span class="fine" id="loc"></span></p></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <strong style="font-family:var(--display);font-size:1.15rem">Panditji Travels</strong>
+      <ul>
+        <li><a href="#">Privacy policy</a></li>
+        <li><a href="#">Terms</a></li>
+        <li><a href="#">Cancellation and refund policy</a></li>
+        <li><a href="#">Payment policy</a></li>
+      </ul>
+    </div>
+    <p>Panditji Travels — Your Journey, Our Responsibility. Prices, vehicle details and policies are confirmed in your quotation.</p>
+</footer>
+
+<a class="btn btn-wa fab" data-wa href="#" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">WhatsApp</a>
+
+<script>
+/* ================= EDIT THESE ================= */
+const CONFIG = {
+  brand: 'Panditji Travels',
+  phone: '919696939742',          // country code + number, no spaces. REPLACE with the real number.
+  phoneDisplay: '+91 9696939742',
+  email: 'shouryaa.ppandey@gmail.com',
+  location: 'Ayodhya, Uttar Pradesh. Add your full address and map link.',
+  apiUrl: ''   // served by the Spring Boot backend. Open the site at http://localhost:8081/
+};
+
+const PACKAGES = [
+  { id:'ayodhya', service:'ayodhya', title:'Ayodhya darshan', meta:'Half day or full day',
+    stops:['Ram Janmabhoomi Mandir','Hanuman Garhi','Kanak Bhawan','Saryu Ghat'],
+    highlights:['Main temples and ghats in a sensible order','Time at each stop agreed with you','Optional local guide'] },
+  { id:'ayodhya-kashi', service:'ayodhya-kashi', title:'Ayodhya + Kashi', meta:'2 to 3 days, adjustable',
+    stops:['Ayodhya','Varanasi'],
+    highlights:['Ayodhya darshan, then onward to Varanasi','Kashi Vishwanath and an evening Ganga Aarti','Sarnath if you want a quieter half day'] },
+  { id:'ayodhya-kashi-prayagraj', service:'ayodhya-kashi-prayagraj', title:'Ayodhya + Kashi + Prayagraj', meta:'4 to 5 days, adjustable',
+    stops:['Ayodhya','Varanasi','Prayagraj'],
+    highlights:['The full pilgrimage circuit with one driver','Boat visit to Triveni Sangam in Prayagraj','Rest days and timings planned around your group'] }
+];
+const COMMON_IN = ['Private AC vehicle with driver','Fuel','Driver allowance and night halt, as quoted'];
+const COMMON_OUT = ['Hotels and meals','Temple, puja and boat charges','Tolls and parking (shown as separate lines)','Guide fee (optional add-on)'];
+
+const VEHICLES = [
+  { name:'Maruti Ertiga / Kia Carens', tag:'Family and group travel', seats:'Up to 6 passengers', fit:'Families with luggage' },
+  { name:'Kia Seltos', tag:'Comfort for small groups', seats:'Up to 4 passengers', fit:'Couples, small families' },
+  { name:'Swift', tag:'Budget travel', seats:'1 to 3 passengers', fit:'Solo travellers, light luggage' }
+];
+
+/* ================= Helpers ================= */
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+const waUrl = (text='') => `https://wa.me/${CONFIG.phone}${text ? '?text=' + encodeURIComponent(text) : ''}`;
+
+/* Contact links */
+$$('[data-wa]').forEach(a => a.href = waUrl('Hello, I would like to enquire about a trip.'));
+const tel = $('[data-tel]'); tel.href = 'tel:+' + CONFIG.phone; tel.textContent = CONFIG.phoneDisplay;
+const mail = $('[data-mail]'); mail.href = 'mailto:' + CONFIG.email; mail.textContent = CONFIG.email;
+$('#loc').textContent = CONFIG.location;
+
+/* Mobile menu */
+const nav = $('#nav'), menuBtn = $('#menuBtn');
+menuBtn.addEventListener('click', () => {
+  const open = nav.classList.toggle('open');
+  menuBtn.setAttribute('aria-expanded', open);
+  menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+});
+$$('#nav a').forEach(a => a.addEventListener('click', () => { nav.classList.remove('open'); menuBtn.setAttribute('aria-expanded', false); }));
+
+/* Render packages */
+$('#pkgList').innerHTML = PACKAGES.map(p => `
+  <article class="pkg">
+    <div>
+      <div class="meta">${p.meta}</div>
+      <h3>${p.title}</h3>
+      <ol class="chain" aria-label="Route">${p.stops.map(s => `<li>${s}</li>`).join('')}</ol>
+    </div>
+    <div>
+      <ul class="hl">${p.highlights.map(h => `<li>${h}</li>`).join('')}</ul>
+      <details>
+        <summary>Inclusions and exclusions</summary>
+        <div class="inner incl-grid">
+          <div><h4>Usually included</h4><ul>${COMMON_IN.map(i => `<li>${i}</li>`).join('')}</ul></div>
+          <div><h4>Not included</h4><ul>${COMMON_OUT.map(i => `<li>${i}</li>`).join('')}</ul></div>
+          <p class="fine" style="grid-column:1/-1;margin:0">The final list is written in your quotation.</p>
+        </div>
+      </details>
+      <a class="btn btn-primary" href="#enquiry" data-service="${p.service}">Enquire about this package</a>
+    </div>
+  </article>`).join('');
+
+/* Render vehicles */
+const carSvg = '<svg viewBox="0 0 120 50" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 34v-7c0-2 1-3 3-3.500L28 21l10-10h42l14 11 14 3c2 .5 3 2 3 4v5c0 1-1 2-2 2h-6"/><path d="M8 34H6c-1 0-2-1-2-2M32 36h50"/><circle cx="26" cy="36" r="8"/><circle cx="94" cy="36" r="8"/><path d="M40 21l8-8M60 21V13"/></svg>';
+$('#fleet').innerHTML = VEHICLES.map(v => `
+  <article class="veh">
+    <div class="ph">${carSvg}<span>Vehicle photo coming soon</span></div>
+    <div>
+      <h3>${v.name}</h3>
+      <div class="tag">${v.tag}</div>
+      <dl><dt>Seating</dt><dd>${v.seats}</dd><dt>Comfort</dt><dd>Air-conditioned</dd><dt>Good for</dt><dd>${v.fit}</dd></dl>
+      <a class="btn btn-ghost" href="#enquiry" data-vehicle="${v.name}">Enquire about this car</a>
+    </div>
+  </article>`).join('');
+
+/* ================= Enquiry form ================= */
+const form = $('#enqForm'), result = $('#result');
+const svc = $('#service'), pickup = $('#pickup'), dest = $('#destination');
+const dateEl = $('#date'), retEl = $('#returnDate');
+
+const today = new Date(); today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
+const todayStr = today.toISOString().slice(0,10);
+dateEl.min = retEl.min = todayStr;
+
+const DEFAULTS = {
+  airport: ['', ''],
+  ayodhya: ['', 'Ayodhya'],
+  'ayodhya-kashi': ['', 'Varanasi'],
+  'ayodhya-kashi-prayagraj': ['', 'Prayagraj'],
+  'car-rental': ['', '']
+};
+let autoFilled = {pickup:false, dest:false};
+function applyService(){
+  const d = DEFAULTS[svc.value];
+  $('#flightField').classList.toggle('hidden', svc.value && svc.value !== 'airport');
+  if(!d) return;
+  if(!pickup.value || autoFilled.pickup){ pickup.value = d[0]; autoFilled.pickup = !!d[0]; }
+  if(!dest.value || autoFilled.dest){ dest.value = d[1]; autoFilled.dest = !!d[1]; }
+  const multi = svc.value === 'ayodhya-kashi' || svc.value === 'ayodhya-kashi-prayagraj';
+  if(multi && !$$('#stopList .stop-row').length){
+    addStop('Ayodhya');
+    if(svc.value === 'ayodhya-kashi-prayagraj') addStop('Varanasi');
+  }
+}
+svc.addEventListener('change', applyService);
+pickup.addEventListener('input', () => autoFilled.pickup = false);
+dest.addEventListener('input', () => autoFilled.dest = false);
+
+/* Stops */
+function addStop(value=''){
+  const row = document.createElement('div');
+  row.className = 'stop-row';
+  row.innerHTML = `<input type="text" name="stop" aria-label="Stop" placeholder="City or place"><button type="button" aria-label="Remove stop">&times;</button>`;
+  $('input', row).value = value;
+  $('button', row).addEventListener('click', () => row.remove());
+  $('#stopList').appendChild(row);
+  if(!value) $('input', row).focus();
+}
+$('#addStop').addEventListener('click', () => addStop());
+
+/* Entry points from buttons across the page */
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-service],[data-vehicle],[data-guide]');
+  if(!t) return;
+  if(t.dataset.service){ svc.value = t.dataset.service; applyService(); }
+  if(t.dataset.vehicle){ $('#vehicle').value = t.dataset.vehicle; }
+  if(t.dataset.guide){ $('#guide').checked = true; }
+  showForm();
+});
+
+/* Validation */
+const rules = {
+  service: v => v ? '' : 'Choose a service.',
+  name: v => v.trim().length >= 2 ? '' : 'Enter your name.',
+  mobile: v => /^[6-9]\d{9}$/.test(v.replace(/[\s-]/g,'').replace(/^(\+91|91|0)(?=\d{10}$)/,'')) ? '' : 'Enter a valid 10-digit Indian mobile number.',
+  email: v => !v || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? '' : 'Enter a valid email address, or leave it empty.',
+  pickup: v => v.trim() ? '' : 'Enter the pickup point.',
+  destination: v => v.trim() ? '' : 'Enter the destination.',
+  date: v => !v ? 'Choose the travel date.' : v < todayStr ? 'Choose today or a later date.' : '',
+  time: v => v ? '' : 'Choose the pickup time.',
+  returnDate: v => !v || !dateEl.value || v >= dateEl.value ? '' : 'Return date cannot be before the travel date.',
+  passengers: v => (+v >= 1 && +v <= 12 && Number.isInteger(+v)) ? '' : 'Enter 1 to 12 passengers. For bigger groups, mention it in the notes.'
+};
+function check(name){
+  const el = form.elements[name], msg = rules[name](el.value);
+  const wrap = el.closest('.field');
+  wrap.classList.toggle('invalid', !!msg);
+  $('#e-' + name).textContent = msg;
+  el.setAttribute('aria-invalid', !!msg);
+  if(msg) el.setAttribute('aria-describedby', 'e-' + name); else el.removeAttribute('aria-describedby');
+  return !msg;
+}
+Object.keys(rules).forEach(n => form.elements[n].addEventListener('blur', () => check(n)));
+
+function normalizeMobile(v){ return v.replace(/[\s-]/g,'').replace(/^(\+91|91|0)(?=\d{10}$)/,''); }
+function makeRef(){
+  const d = new Date(), p = n => String(n).padStart(2,'0');
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  let r = ''; for(let i=0;i<4;i++) r += chars[Math.floor(Math.random()*chars.length)];
+  return `ADT-${String(d.getFullYear()).slice(2)}${p(d.getMonth()+1)}${p(d.getDate())}-${r}`;
+}
+const label = v => ($(`#service option[value="${v}"]`) || {}).textContent || v;
+const fmtDate = s => s ? new Date(s + 'T00:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}) : '';
+
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  if(form.elements.website.value) return; // bot trap
+  const bad = Object.keys(rules).filter(n => !check(n));
+  if(bad.length){ form.elements[bad[0]].focus(); return; }
+
+  const f = form.elements;
+  const payload = {
+    reference: makeRef(),
+    service: f.service.value,
+    customerName: f.name.value.trim(),
+    mobile: normalizeMobile(f.mobile.value),
+    email: f.email.value.trim() || null,
+    pickup: f.pickup.value.trim(),
+    destination: f.destination.value.trim(),
+    stops: $$('#stopList input').map(i => i.value.trim()).filter(Boolean),
+    travelDate: f.date.value,
+    pickupTime: f.time.value,
+    returnDate: f.returnDate.value || null,
+    passengers: +f.passengers.value,
+    preferredVehicle: f.vehicle.value || null,
+    flightNumber: f.service.value === 'airport' ? (f.flight.value.trim() || null) : null,
+    guideRequested: f.guide.checked,
+    notes: f.notes.value.trim() || null
+  };
+
+  let msg = 'Send it on WhatsApp so we receive it right away. Our website is not yet connected to the booking system.';
+  const submitBtn = form.querySelector('button[type=submit]');
+  if(CONFIG.apiUrl){
+    submitBtn.disabled = true;
+    try{
+      const res = await fetch(CONFIG.apiUrl, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload) });
+      if(!res.ok){
+        let m = '';
+        try{ const j = await res.json(); m = (j.errors ? Object.values(j.errors).join(' ') : '') || j.message || j.detail || ''; }catch(_){}
+        if(res.status === 400 && m){ alert(m); submitBtn.disabled = false; return; }
+        throw new Error(m || String(res.status));
+      }
+      const data = await res.json();
+      if(data.reference) payload.reference = data.reference;
+      msg = 'We have received your enquiry and will contact you shortly. Keep your reference number handy. This is not yet a confirmed booking.';
+    }catch(err){
+      msg = 'We could not submit this online right now. Please send the enquiry on WhatsApp instead, using the button below.';
+    }finally{
+      submitBtn.disabled = false;
+    }
+  }
+
+  const lines = [
+    `Service: ${label(payload.service)}`,
+    `From: ${payload.pickup}`,
+    ...(payload.stops.length ? [`Stops: ${payload.stops.join(', ')}`] : []),
+    `To: ${payload.destination}`,
+    `Date: ${fmtDate(payload.travelDate)} at ${payload.pickupTime}` + (payload.returnDate ? ` (until ${fmtDate(payload.returnDate)})` : ''),
+    `Passengers: ${payload.passengers}` + (payload.preferredVehicle ? `, ${payload.preferredVehicle}` : ''),
+    ...(payload.flightNumber ? [`Flight: ${payload.flightNumber}`] : []),
+    ...(payload.guideRequested ? ['Local guide: yes'] : []),
+    ...(payload.notes ? [`Notes: ${payload.notes}`] : [])
+  ];
+  const wa = `Enquiry ${payload.reference}\nName: ${payload.customerName}\nMobile: ${payload.mobile}\n` + lines.join('\n');
+
+  $('#refNo').textContent = payload.reference;
+  $('#summary').textContent = lines.join('\n');
+  $('#resultMsg').textContent = msg;
+  $('#waSend').href = waUrl(wa);
+  form.classList.add('hidden');
+  result.classList.remove('hidden');
+  result.focus();
+  result.scrollIntoView({behavior:'smooth', block:'center'});
+});
+
+$('#again').addEventListener('click', () => {
+  form.reset(); $('#stopList').innerHTML = ''; autoFilled = {pickup:false, dest:false};
+  $$('.field.invalid').forEach(f => f.classList.remove('invalid'));
+  $$('.err').forEach(e => e.textContent = '');
+  $('#flightField').classList.remove('hidden');
+  showForm(); form.elements.service.focus();
+});
+function showForm(){ result.classList.add('hidden'); form.classList.remove('hidden'); }
+</script>
+</body>
+</html>
